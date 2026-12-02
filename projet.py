@@ -652,8 +652,8 @@ def bubble_sort(li):
     """
     for i in range(len(li)):
         for j in range(len(li)-1):
-            if li[i] > li[j]:
-                li[i], li[j] = li[j], li[i]
+            if li[i] > li[j]: # Compare les éléments voisins
+                li[i], li[j] = li[j], li[i] # Echange leur valeur
     return li
 
 #=================================================================#
@@ -666,7 +666,7 @@ def afficherStatsTexte(stats):
     Args:
         stats (dict): Dictionnaire contenant les statistiques de l'électorat pour chaque candidat.
     """
-    for nom, data in stats.items():
+    for nom, data in stats.items(): # Recupère les valeurs du dictionnaire (nom:data) avec data = [electeurs: valeur, moyenne_age: valeur, distrib_genre: valeur]
         print(nom)
         print(f"electeurs: {data['electeurs']}")
         print(f"Moyenne d'âge: {data['moyenne_age']} ans")
