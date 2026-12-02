@@ -2,7 +2,6 @@ from random import choice, randint, random
 from random import sample
 import matplotlib.pyplot as plt
 
-
 #=================================================================#
 #                       Les candidats
 #=================================================================#
@@ -910,4 +909,3 @@ def main():
 
 main()
 
-#kcnejknvejknkjevnkn
