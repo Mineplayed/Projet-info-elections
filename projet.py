@@ -433,7 +433,7 @@ def compterBulletins(cands, bulls):
             votes["nul"] += 1
     return votes
 
-def candidatsDictionnaryMaker(cands, bulls):
+def candidatsDictionnaryMaker(cands):
     """Crée un dictionnaire contenant le nom de tous les candidats et nul ou blanc en clé
 
     Args:
