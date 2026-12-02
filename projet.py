@@ -283,7 +283,7 @@ def scrutinMaj2Tours(prefs, candidats):
         prefs (list): Liste des préférences des électeurs.
         candidats (list): Liste des candidats.
     
-    Returns:None
+    Returns: None
     """
     voix_t1 = compterVoix(prefs)
     c1, c2 = deuxPremiers(prefs)
@@ -293,11 +293,10 @@ def scrutinMaj2Tours(prefs, candidats):
     qualif = [candidats[c1], candidats[c2]]
 
     voix_t2 = compterVoixSel(prefs, qualif, candidats)
-    
-    if voix_t2[c1] >= voix_t2[c2]:
-        gagnant_final = c1
+    if voix_t2[0] >= voix_t2[1]:
+        gagnant_final = 0
     else:
-        gagnant_final = c2
+        gagnant_final = 1
         
     print(f"Gagnant du 2nd tour: {candidats[gagnant_final]} avec {voix_t2[gagnant_final]} voix")
 
@@ -306,8 +305,6 @@ def scrutinMaj2Tours(prefs, candidats):
 #=================================================================#
 #                      Vote Alternatif
 #=================================================================#
-
-#A modifier en fonction de compteVoixSel
 
 def minimum(liste):
     """Renvoie l'indice du minimum de la liste
@@ -837,7 +834,6 @@ def afficherBoxplotAges(prefs, candidats, ages):
     plt.grid(True, axis="y", linestyle="--", alpha=0.5)
     plt.tight_layout()
     plt.show()
-
 
 #=================================================================#
 #                        Quelques tests
