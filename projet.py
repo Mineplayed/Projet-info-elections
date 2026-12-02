@@ -1,6 +1,12 @@
 from random import choice, randint, random
 from random import sample
 import matplotlib.pyplot as plt
+from termcolor import colored
+from pyfiglet import Figlet
+
+#================ Fonts =============#
+
+font_1 = "big"
 
 #=================================================================#
 #                       Les candidats
@@ -14,10 +20,11 @@ def lireUnCandidat(cands):
     Returns:
         str : candidat entre par l'utilisateur
     """
-    c = input("Entrez un candidat: ")
+    c = input(colored("Entrez un candidat: ", "blue"))
 
     while c in cands or c == "":
-        c = input("Entrez un candidat: ")
+        print(colored("(!) ERROR 02: Candidat déjà existant ou nom vide.", "red"))
+        c = input(colored("Entrez un candidat: ", "red"))
 
     return c
 
@@ -892,33 +899,36 @@ def test_scrutins(prefs, cands):
     borda = voteBorda(prefs_auto_100, cands)
 
     if maj1 == maj2 == alter == borda:
-        print("Le gagnant est toujours le même quelque soit le vote")
+        print(colored("Le gagnant est toujours le même quelque soit le vote", "green"))
     else:
-        print("le gagnant n'est pas le même selon tous les votes")
+        print(colored("le gagnant n'est pas le même selon tous les votes", "magenta"))
 
 def main():
     """Fonction principale pour exécuter les tests de l'analyse des résultats ou des scrutins."""
+    print(colored(Figlet(font=font_1).renderText("Elections"), "magenta"))
+
     nb_cands = 5
     nb_votants = 50
 
-    print("Création de la base de données...")
+    print(colored("Création de la base de données...", "white", "on_yellow"))
     cands = lireListeCandidats(nb_cands)
     prefs = GenererListeVotant(nb_cands, nb_votants)
     ages = genererAges(nb_votants)
     genres = genererGenres(nb_votants)
 
-    print("Choix du test :")
-    print("1. Analyse des résultats")
-    print("2. Scrutins")
-
-    choice = input("Entrez votre choix : ")
+    print()
+    print(colored("Choix du test :", "white", "on_magenta"))
+    print(colored("1. Analyse des résultats", "cyan"))
+    print(colored("2. Scrutins", "cyan"))
+    print()
+    choice = input(colored("Entrez votre choix : ", "green"))
 
     if choice == "1":
         test_analyse(cands, prefs, ages, genres, nb_votants)
     elif choice == "2":
         test_scrutins(prefs, cands)
     else:
-        print("/!\ ERROR 01: Choix invalide.")
+        print(colored("(!) ERROR 01: Choix invalide.", "red"))
         main() 
 
 main()
@@ -928,3 +938,6 @@ main()
 #
 # Error 01: Choix invalide.
 #   Le programme attend un choix valide de l'utilisateur. Si un autre caractère est entré, le programme affiche ce message d'erreur et redemande le choix.
+#
+# Error 02: Candidat déjà existant ou nom vide.
+#   Le programme attend un nom de candidat unique et non vide. Si l'utilisateur entre un nom déjà existant ou laisse le champ vide, le programme affiche ce message d'erreur et redemande le nom du candidat.
