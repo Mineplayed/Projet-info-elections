@@ -650,8 +650,8 @@ def bubble_sort(li):
     Returns:
         liste: Liste triée par ordre décroissant
     """
-    for i in range(len(li)):
-        for j in range(len(li)-1):
+    for i in range(len(li) - 1):
+        for j in range(len(li) - 1):
             if li[i] > li[j]:
                 li[i], li[j] = li[j], li[i]
     return li
