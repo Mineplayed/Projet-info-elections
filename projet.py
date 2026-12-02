@@ -838,7 +838,15 @@ def afficherBoxplotAges(prefs, candidats, ages):
 #                        Quelques tests
 #=================================================================#
 def test_analyse(cands, prefs, ages, genres, nb_votants):
-    """Test de l'analyse des résultats et des statistiques de l'électorat."""
+    """Test de l'analyse des résultats et des statistiques de l'électorat.
+
+    Args:
+        cands (list): Liste des candidats
+        prefs (list): Liste des préférences des électeurs
+        ages (list): Liste des âges des électeurs
+        genres (list): Liste des genres des électeurs
+        nb_votants (int): Nombre total d'électeurs
+    """
 
     bulls = prefsVersBulletins(prefs, cands, 0.1, 0.1)
     sortVotesDictionnary(compterBulletins(cands, bulls))
@@ -853,6 +861,12 @@ def test_analyse(cands, prefs, ages, genres, nb_votants):
     afficherBoxplotAges(prefs, cands, ages)
 
 def test_scrutins(prefs, cands):
+    """Test des différents scrutins (majoritaire à 1 tour, majoritaire à 2 tours, vote alternatif, méthode de Borda).
+
+    Args:
+        prefs (list): Liste des préférences des électeurs
+        cands (list): Liste des candidats
+    """
     print()
     scrutinMaj1Tour(prefs, cands)
     print()
@@ -904,7 +918,13 @@ def main():
     elif choice == "2":
         test_scrutins(prefs, cands)
     else:
-        print("Choix invalide.")
+        print("/!\ ERROR 01: Choix invalide.")
         main() 
 
 main()
+
+
+#============= Error sheet =============#
+#
+# Error 01: Choix invalide.
+#   Le programme attend un choix valide de l'utilisateur. Si un autre caractère est entré, le programme affiche ce message d'erreur et redemande le choix.
