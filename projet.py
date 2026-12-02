@@ -841,9 +841,6 @@ def afficherBoxplotAges(prefs, candidats, ages):
 def test_analyse(cands, prefs, ages, genres, nb_votants):
     """Test de l'analyse des résultats et des statistiques de l'électorat."""
 
-    print("Candidats :", cands)
-    print("Préférences :", prefs)
-
     bulls = prefsVersBulletins(prefs, cands, 0.1, 0.1)
     sortVotesDictionnary(compterBulletins(cands, bulls))
 
