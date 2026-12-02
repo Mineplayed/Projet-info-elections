@@ -430,7 +430,7 @@ def compterBulletins(cands, bulls):
     Returns:
         dict: Dictionnaire des résultats (nom:voix)
     """
-    votes = candidatsDictionnaryMaker(cands, bulls)
+    votes = candidatsDictionnaryMaker(cands)
     for i in bulls:
         if i in cands:
             votes[i] += 1
@@ -453,7 +453,6 @@ def candidatsDictionnaryMaker(cands):
     votes = {"blanc":0, "nul":0} # Initialisation des cas particuliers
     for i in range(len(cands)):
             votes[cands[i]] = 0
-    print(votes)
     return votes
 
 def cleanedDictionnary(votes):
