@@ -492,10 +492,10 @@ def sortVotesDictionnary(votes):
             if votes[candidat] == score and candidat != "blanc" and candidat != "nul":
                 nb_egalites += 1
                 if count > 0:
-                    print(f"- {candidat} {score} ({score/sum(liste_voix_count)*100:.1f} %)\n")
+                    print(f"- | {candidat} | {score} voix ({score/sum(liste_voix_count)*100:.1f} %)")
                 else:
                     count += 1
-                    print(f"{rang} {candidat} {score} ({score/sum(liste_voix_count)*100:.1f} %)\n")
+                    print(f"{rang} | {candidat} | {score} voix ({score/sum(liste_voix_count)*100:.1f} %)")
 
         # Avance le rang du nombre de candidats affichés à ce palier
         rang += nb_egalites
