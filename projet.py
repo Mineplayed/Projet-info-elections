@@ -28,6 +28,12 @@ from pyfiglet import Figlet
 # d'ecriture du texte ASCII, nom_de_la_police est une chaine de caractere 
 # correspondant au nom de la police
 
+# Installation : 
+# pip install termcolor 
+# pip install matplotlib
+# pip install pyfiglet
+#=================================================================#
+
 font_header = "big"
 font_infos = "slant"
 
