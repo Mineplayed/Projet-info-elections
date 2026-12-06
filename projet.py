@@ -36,7 +36,7 @@ def lireUnCandidat(cands):
     """
     c = input(colored("Entrez un candidat: ", input_col, attrs=["bold"]))
 
-    while c in cands or c == "":
+    while c in cands or c == "":        #tant que le candidat est deja dans la liste ou que le nom est vide, on redemande un nom de candidat
         print(colored("(!) ERROR 02: Candidat déjà existant ou nom vide.", error_col, attrs=["bold", "italic", "underline"]))
         c = input(colored("Entrez un candidat: ", input_col, attrs=["bold"]))
 
@@ -52,7 +52,7 @@ def lireListeCandidats(n):
     """
     cands = []
 
-    for _ in range(n):
+    for _ in range(n):      #on demande n candidats a l'utilisateur
         c = lireUnCandidat(cands)
         cands.append(c)
 
@@ -71,7 +71,7 @@ def melanger(liste):
         list : liste melangee
     """
     for i in range(len(liste)):
-        ind = randint(0, len(liste) - 1)
+        ind = randint(0, len(liste) - 1)        #on genere un indice aleatoire d'element avec lequel echanger
         liste[i], liste[ind] = liste[ind], liste[i]     #on echange les elements de la liste pour la melanger
 
     return liste
@@ -104,7 +104,7 @@ def GenererListeVotant(nc, nv):
     votes = []
 
     for _ in range(nv):
-        vote = GenererUnVotant(nc)
+        vote = GenererUnVotant(nc)      #on genere un vote pour chaque votant et on l'ajoute a la liste des votes
         votes.append(vote)
 
     return votes
@@ -129,9 +129,9 @@ def affichePrefs(prefs, cands, v):
 
     for i in range(len(prefs)):
         if i > 0:
-            candidats += " ; " + cands[prefs[i]]
+            candidats += " ; " + cands[prefs[i]]        #on ajoute le nom des candidats à la chaine de caractere et on separe par un point virgule
         else:
-            candidats += cands[prefs[i]]
+            candidats += cands[prefs[i]]        #sauf si c'est le premier candidat, auquel cas on ne met pas de point virgule devant
 
     print(colored(f"Prefs du votant {v} : {candidats}", info_col))
 
@@ -147,8 +147,8 @@ def main1_3():
     nv = int(input(colored("Entrez le nombre de votants: ", input_col)))
     nc = int(input(colored("Entrez le nombre de candidats: ", input_col)))
 
-    cands = lireListeCandidats(nc)
-    prefs = GenererListeVotant(nc, nv)
+    cands = lireListeCandidats(nc)      #on demande la liste des candidats a l'utilisateur
+    prefs = GenererListeVotant(nc, nv)      #et on genere la liste des votes
     v = int(input(colored("Entrez un numero de votant: ", input_col)))
 
     while 0 <= v < nv:
@@ -352,12 +352,12 @@ def perdant(voix):
     Returns:
         int : indice du candidat qui est classé le moins de fois premier par les votants
     """
-    min_i = minimum(voix)
+    min_i = minimum(voix)   #on recupere l'indice du minimum de la liste des voix
     minis = []
 
     for i in range(len(voix)):
         if voix[i] == voix[min_i]:
-            minis.append(i)
+            minis.append(i)     #si il y a plusieurs candidats avec le meme nombre de voix minimum, on les ajoute a la liste des perdants
 
     return minis[0]
 
@@ -378,12 +378,12 @@ def voteAlternatif(prefs, candidats, disp):
 
     while len(qualifs) > 1:
         voix = compterVoixSel(prefs, qualifs, candidats)
-        i_per = perdant(voix)
+        i_per = perdant(voix)       #on recupere l'indice du perdant de cette iteration
         if disp:
             print(colored(f"{qualifs[i_per]} est éliminé avec {voix[i_per]} voix", looser_col, attrs=["italic"]))
         qualifs.pop(i_per)      #on elimine le perdant à chaque iteration
 
-    print(colored(f"le gagnant est {qualifs[0]}", winner_col, attrs=["bold", "underline"]))
+    print(colored(f"le gagnant est {qualifs[0]}", winner_col, attrs=["bold", "underline"]))     #le gagnent est le dernier candidat restant
 
     return qualifs[0]
 
@@ -403,7 +403,7 @@ def compterPoints(prefs):
 
     for vote in prefs:
         for i in range(len(vote)):
-            voix[vote[i]] += len(vote) - i
+            voix[vote[i]] += len(vote) - i      #on attribue des points aux candidats en fonction de leur position dans le vote 
 
     return voix
 
@@ -417,16 +417,16 @@ def voteBorda(prefs, candidats):
     Returns:
         str: Gagnant du vote.
     """
-    voix = compterPoints(prefs)
+    voix = compterPoints(prefs)     #on recupere le nombre de points de chaque candidat 
     gagnant = 0
 
     for i in range(len(voix)):
         if voix[i] > voix[gagnant]:
-            gagnant = i
+            gagnant = i     #on recupere l'indice du candidat avec le plus de points, qui est declare gagnant
     print(colored(f"le gagnant est {candidats[gagnant]} avec {voix[gagnant]} voix", winner_col, attrs=["bold", "underline"]))
 
-    for i in range(len(voix)):
-        if i != gagnant:
+    for i in range(len(voix)):      
+        if i != gagnant:        #pour tout les autres candiddats, on affiche le nombre de voix qu'ils ont recu
             print(colored(f"le candidat {candidats[i]} a recu {voix[i]} votes", info_col))
 
     return candidats[gagnant]
