@@ -1,3 +1,12 @@
+"""
+-----------------------------------------------------------------------------
+Mouchel_JailletMerienne.py : projet « système de vote », groupe IMA-2
+
+Pierre-Noe Mouchel <pie.puitg@univ-grenoble-alpes.fr>
+Paulin Jaillet Merienne <Paulin.Jaillet-Merienne@etu.univ-grenoble-alpes.fr>
+-----------------------------------------------------------------------------
+"""
+
 from random import choice, randint, random
 from random import sample
 import matplotlib.pyplot as plt
@@ -5,11 +14,19 @@ from termcolor import colored
 from pyfiglet import Figlet
 
 #================ Fonts =============#
-# Permet de gérer les polices d'ecriture pour le texte ASCII et les couleurs de texte plus facilement en ne changeans qu'une simple variable
+# Permet de gérer les polices d'ecriture pour le texte ASCII et les 
+# couleurs de texte plus facilement en ne changeans qu'une simple variable
 
 # Infos autres librairies : 
-# Termcolor fonction avec colored("texte", (r,g,b), attrs=[attributs]) pour changer la couleur du texte, r,g,b sont des entiers entre 0 et 255 et attributs une liste d'attributs comme 'bold', 'underline', 'reverse', 'blink', 'concealed' et 'dark'
-# Pyfiglet fonction avec Figlet(font="nom_de_la_police") pour changer la police d'ecriture du texte ASCII, nom_de_la_police est une chaine de caractere correspondant au nom de la police
+
+# Termcolor fonction avec colored("texte", (r,g,b), attrs=[attributs]) pour 
+# changer la couleur du texte, r,g,b sont des entiers entre 0 et 255 et 
+# attributs uneliste d'attributs comme 'bold', 'underline', 
+# 'reverse', 'blink' et 'dark'
+
+# Pyfiglet fonction avec Figlet(font="nom_de_la_police") pour changer la police
+# d'ecriture du texte ASCII, nom_de_la_police est une chaine de caractere 
+# correspondant au nom de la police
 
 font_header = "big"
 font_infos = "slant"
@@ -36,7 +53,7 @@ def lireUnCandidat(cands):
     """
     c = input(colored("Entrez un candidat: ", input_col, attrs=["bold"]))
 
-    while c in cands or c == "":        #tant que le candidat est deja dans la liste ou que le nom est vide, on redemande un nom de candidat
+    while c in cands or c == "":
         print(colored("(!) ERROR 02: Candidat déjà existant ou nom vide.", error_col, attrs=["bold", "italic", "underline"]))
         c = input(colored("Entrez un candidat: ", input_col, attrs=["bold"]))
 
