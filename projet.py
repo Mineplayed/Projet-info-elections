@@ -2,7 +2,7 @@
 -----------------------------------------------------------------------------
 Mouchel_JailletMerienne.py : projet « système de vote », groupe IMA-2
 
-Pierre-Noe Mouchel <pie.puitg@univ-grenoble-alpes.fr>
+Pierre-Noe Mouchel <Pierre-Noe.Mouchel@etu.univ-grenoble-alpes.fr>
 Paulin Jaillet Merienne <Paulin.Jaillet-Merienne@etu.univ-grenoble-alpes.fr>
 -----------------------------------------------------------------------------
 """
