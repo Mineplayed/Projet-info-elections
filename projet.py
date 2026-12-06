@@ -88,8 +88,9 @@ def melanger(liste):
         list : liste melangee
     """
     for i in range(len(liste)):
-        ind = randint(0, len(liste) - 1)        #on genere un indice aleatoire d'element avec lequel echanger
-        liste[i], liste[ind] = liste[ind], liste[i]     #on echange les elements de la liste pour la melanger
+        ind = randint(0, len(liste) - 1)#on genere un indice aleatoire
+        liste[i], liste[ind] = liste[ind], liste[i]#on echange l'element actuel
+    #avec celui de l'indice aleatoire genere, ce qui permet de melanger la liste
 
     return liste
 
