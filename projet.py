@@ -125,8 +125,6 @@ def GenererListeVotant(nc, nv):
 
     return votes
 
-votes_test = GenererListeVotant(5, 5)
-
 #=================================================================#
 #                        Premiers test
 #=================================================================#
@@ -1028,7 +1026,7 @@ def main():
         print(colored("(!) ERROR 01: Choix invalide.", error_col, attrs=["bold", "italic", "underline"]))
         choice = input(colored("Entrez votre choix : ", input_col, attrs=["bold"]))
         print()
-
+        
     if choice == "1":
         print(colored(Figlet(font=font_infos).renderText("Analyse"), ascii_col))
         test_analyse(cands, prefs, ages, genres, nb_votants)
