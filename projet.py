@@ -5,8 +5,22 @@ from termcolor import colored
 from pyfiglet import Figlet
 
 #================ Fonts =============#
-# Permet de gérer les polices dd'ecriture pour le texte ASCII plus facilement en ne changeans qu'une simple variable
-font_1 = "big"
+# Permet de gérer les polices d'ecriture pour le texte ASCII et les couleurs de texte plus facilement en ne changeans qu'une simple variable
+
+# Infos autres librairies : 
+# Termcolor fonction avec colored("texte", (r,g,b), attrs=[attributs]) pour changer la couleur du texte, r,g,b sont des entiers entre 0 et 255 et attributs une liste d'attributs comme 'bold', 'underline', 'reverse', 'blink', 'concealed' et 'dark'
+# Pyfiglet fonction avec Figlet(font="nom_de_la_police") pour changer la police d'ecriture du texte ASCII, nom_de_la_police est une chaine de caractere correspondant au nom de la police
+
+font_header = "big"
+font_infos = "slant"
+
+header_col = (0, 221, 202) # bleu
+winner_col = (42, 211, 45) # vert
+looser_col = (92, 125, 255) # bleu clair pastel
+info_col = (255, 240, 59) # jaune
+input_col = (255, 142, 79) # orange
+error_col = (255, 62, 47) # rouge
+ascii_col = (255, 89, 153) # rose foncé
 
 #=================================================================#
 #                       Les candidats
@@ -20,11 +34,11 @@ def lireUnCandidat(cands):
     Returns:
         str : candidat entre par l'utilisateur
     """
-    c = input(colored("Entrez un candidat: ", "blue"))
+    c = input(colored("Entrez un candidat: ", input_col, attrs=["bold"]))
 
     while c in cands or c == "":
-        print(colored("(!) ERROR 02: Candidat déjà existant ou nom vide.", "red"))
-        c = input(colored("Entrez un candidat: ", "red"))
+        print(colored("(!) ERROR 02: Candidat déjà existant ou nom vide.", error_col, attrs=["bold", "italic", "underline"]))
+        c = input(colored("Entrez un candidat: ", input_col, attrs=["bold"]))
 
     return c
 
@@ -130,16 +144,16 @@ def main1_3():
     Returns:
         None
     """
-    nv = int(input("Entrez le nombre de votants: "))
-    nc = int(input("Entrez le nombre de candidats: "))
+    nv = int(input(colored("Entrez le nombre de votants: ", input_col)))
+    nc = int(input(colored("Entrez le nombre de candidats: ", input_col)))
 
     cands = lireListeCandidats(nc)
     prefs = GenererListeVotant(nc, nv)
-    v = int(input("Entrez un numero de votant: "))
+    v = int(input(colored("Entrez un numero de votant: ", input_col)))
 
     while 0 <= v < nv:
         affichePrefs(prefs[v], cands, v)
-        v = int(input("Entrez un numero de votant: "))
+        v = int(input(colored("Entrez un numero de votant: ", input_col)))
 
 #=================================================================#
 #       Scrutin Majoritaire à 1 tour
@@ -195,13 +209,13 @@ def scrutinMaj1Tour(prefs, candidats):
     id_gagnants = gagnant(voix)
     
     if len(id_gagnants) == 1: # Si un seul candidat a le plus de voix, il est déclaré gagnant
-        print(f"Gagnant : {candidats[id_gagnants[0]]} avec {voix[id_gagnants[0]]} voix.") 
+        print(colored(f"Gagnant : {candidats[id_gagnants[0]]} avec {voix[id_gagnants[0]]} voix.", winner_col)) # Afficher le gagnant et le nombre de voix qu'il a obtenu
     else:
         name_gagnants = ""
         for i in id_gagnants:
             name_gagnants += candidats[i] + ", " # Créer une chaîne de caractères avec les noms des candidats à égalité
             
-        print(f"Les candidats suivants sont à égalité : {name_gagnants[:-2]} avec {voix[id_gagnants[0]]} voix chacun.") # Afficher les candidats à égalité et le nombre de voix qu'ils ont chacun
+        print(colored(f"Les candidats suivants sont à égalité : {name_gagnants[:-2]} avec {voix[id_gagnants[0]]} voix chacun.", winner_col)) # Afficher les candidats à égalité et le nombre de voix qu'ils ont chacun
         # name_gagnants[:-2] est utilisé pour supprimer la dernière virgule et l'espace de la chaîne de caractères
 
 #=================================================================#
@@ -295,7 +309,7 @@ def scrutinMaj2Tours(prefs, candidats):
     voix_t1 = compterVoix(prefs)
     c1, c2 = deuxPremiers(prefs) # Obtenir les indices des deux candidats ayant le plus de voix au premier tour
     
-    print(f"1er tour : Qualifiés -> {candidats[c1]} ({voix_t1[c1]} voix) et {candidats[c2]} ({voix_t1[c2]} voix)")
+    print(colored(f"1er tour : Qualifiés -> {candidats[c1]} ({voix_t1[c1]} voix) et {candidats[c2]} ({voix_t1[c2]} voix)", info_col))
     
     qualif = [candidats[c1], candidats[c2]] # Créer une liste des candidats qualifiés pour le deuxième tour
 
@@ -306,7 +320,7 @@ def scrutinMaj2Tours(prefs, candidats):
     else:
         gagnant_final = 1 # Sinon, le second candidat qualifié est déclaré gagnant
         
-    print(f"Gagnant du 2nd tour: {candidats[gagnant_final]} avec {voix_t2[gagnant_final]} voix")
+    print(colored(f"Gagnant du 2nd tour: {candidats[gagnant_final]} avec {voix_t2[gagnant_final]} voix", winner_col))
 
     return candidats[gagnant_final]
 
@@ -367,10 +381,10 @@ def voteAlternatif(prefs, candidats, disp):
         voix = compterVoixSel(prefs, qualifs, candidats)
         i_per = perdant(voix)
         if disp:
-            print(f"{qualifs[i_per]} est éliminé avec {voix[i_per]} voix")
+            print(colored(f"{qualifs[i_per]} est éliminé avec {voix[i_per]} voix", looser_col, attrs=["bold", "italic"]))
         qualifs.pop(i_per)
 
-    print(f"le gagnant est {qualifs[0]}")
+    print(colored(f"le gagnant est {qualifs[0]}", winner_col, attrs=["bold", "underline"]))
 
     return qualifs[0]
 
@@ -410,11 +424,11 @@ def voteBorda(prefs, candidats):
     for i in range(len(voix)):
         if voix[i] > voix[gagnant]:
             gagnant = i
-    print(f"le gagnant est {candidats[gagnant]} avec {voix[gagnant]} voix")
+    print(colored(f"le gagnant est {candidats[gagnant]} avec {voix[gagnant]} voix", winner_col, attrs=["bold", "underline"]))
 
     for i in range(len(voix)):
         if i != gagnant:
-            print(f"le candidat {candidats[i]} a recu {voix[i]} votes")
+            print(colored(f"le candidat {candidats[i]} a recu {voix[i]} votes", info_col))
 
     return candidats[gagnant]
 
@@ -481,6 +495,7 @@ def sortVotesDictionnary(votes):
     Args:
         votes (dictionnary): Dictionnaire des résultats (nom:voix)
     """
+    print(colored("Statistiques de l'électorat :", header_col, attrs=["bold", "underline"]))
     liste_voix, liste_voix_count = cleanedDictionnary(votes)
     liste_voix = bubble_sort(liste_voix)
 
@@ -494,10 +509,10 @@ def sortVotesDictionnary(votes):
             if votes[candidat] == score and candidat != "blanc" and candidat != "nul": # On parcourt tous les candidats pour trouver ceux ayant le score actuel et on ignore les votes blancs et nuls
                 nb_egalites += 1 # On compte le nombre de candidats ayant le même score pour gérer les égalités
                 if count > 0:
-                    print(f"- | {candidat} | {score} voix ({score/sum(liste_voix_count)*100:.1f} %)") # On affiche les candidats à égalité avec un tiret pour indiquer qu'ils partagent le même rang
+                    print(colored(f"- | {candidat} | {score} voix ({score/sum(liste_voix_count)*100:.1f} %)", info_col)) # On affiche les candidats à égalité avec un tiret pour indiquer qu'ils partagent le même rang
                 else:
                     count += 1
-                    print(f"{rang} | {candidat} | {score} voix ({score/sum(liste_voix_count)*100:.1f} %)") # On affiche le premier candidat à ce rang avec son rang, son nom, son score et le pourcentage de voix qu'il a obtenu
+                    print(colored(f"{rang} | {candidat} | {score} voix ({score/sum(liste_voix_count)*100:.1f} %)", info_col)) # On affiche le premier candidat à ce rang avec son rang, son nom, son score et le pourcentage de voix qu'il a obtenu
 
         # Avance le rang du nombre de candidats affichés à ce palier
         rang += nb_egalites
@@ -675,15 +690,15 @@ def afficherStatsTexte(stats):
         stats (dict): Dictionnaire contenant les statistiques de l'électorat pour chaque candidat.
     """
     for nom, data in stats.items(): # Recupère les valeurs du dictionnaire (nom:data) avec data = [electeurs: valeur, moyenne_age: valeur, distrib_genre: valeur]
-        print(nom)
-        print(f"electeurs: {data['electeurs']}")
-        print(f"Moyenne d'âge: {data['moyenne_age']} ans")
+        print(colored(f"Candidats: {nom}", header_col, attrs=['bold', 'underline'])) # On affiche le nom du candidat avec une couleur personnalisée et en gras et souligné
+        print(colored(f"electeurs: {data['electeurs']}", info_col)) # On affiche la liste des électeurs pour le candidat actuel avec une couleur personnalisée
+        print(colored(f"Moyenne d'âge: {data['moyenne_age']} ans", info_col))
 
         morceaux = []
         for cle, val in data["distrib_genre"].items(): # On parcourt le dictionnaire de distribution par genre pour le candidat actuel
             morceaux.append(f"'{cle}': {val} %") # On crée une liste de chaînes de caractères représentant la distribution par genre pour le candidat actuel
         distrib_str = ", ".join(morceaux)
-        print(f"Distrib genree: {distrib_str}\n")
+        print(colored(f"Distrib genree: {distrib_str}\n", info_col)) # On affiche la distribution par genre pour le candidat actuel avec une couleur personnalisée
 
 def afficherHistogrammeVoix(prefs, candidats):
     """Affiche un histogramme du nombre de voix (1er choix) pour chaque candidat.
@@ -903,40 +918,52 @@ def test_scrutins(prefs, cands):
     borda = voteBorda(prefs_auto_100, cands)
 
     if maj1 == maj2 == alter == borda:
-        print(colored("Le gagnant est toujours le même quelque soit le vote", "green"))
+        print(colored("Le gagnant est toujours le même quelque soit le vote", header_col))
     else:
-        print(colored("le gagnant n'est pas le même selon tous les votes", "magenta"))
+        print(colored("le gagnant n'est pas le même selon tous les votes", header_col))
 
 def main():
     """Fonction principale pour exécuter les tests de l'analyse des résultats ou des scrutins."""
-    print(colored(Figlet(font=font_1).renderText("Elections"), "magenta"))
+    print(colored(Figlet(font=font_header).renderText("Elections"), ascii_col))
 
     nb_cands = 5
     nb_votants = 50
 
-    print(colored("Création de la base de données...", "white", "on_yellow"))
+    print(colored("Création de la base de données...", header_col, attrs=["italic"]))
     cands = lireListeCandidats(nb_cands)
     prefs = GenererListeVotant(nb_cands, nb_votants)
     ages = genererAges(nb_votants)
     genres = genererGenres(nb_votants)
 
     print()
-    print(colored("Choix du test :", "white", "on_magenta"))
-    print(colored("1. Analyse des résultats", "cyan"))
-    print(colored("2. Scrutins", "cyan"))
+    print(colored("Choix du test :", header_col))
+    print(colored("1. Analyse des résultats", info_col))
+    print(colored("2. Scrutins", info_col))
     print()
-    choice = input(colored("Entrez votre choix : ", "green"))
+    
+    choice = input(colored("Entrez votre choix : ", input_col, attrs=["bold"]))
+    while choice not in ["1", "2"]:
+        print(colored("(!) ERROR 01: Choix invalide.", error_col, attrs=["bold", "italic", "underline"]))
+        choice = input(colored("Entrez votre choix : ", input_col, attrs=["bold"]))
+        print()
 
     if choice == "1":
+        print(colored(Figlet(font=font_infos).renderText("Analyse"), ascii_col))
         test_analyse(cands, prefs, ages, genres, nb_votants)
     elif choice == "2":
+        print(colored(Figlet(font=font_infos).renderText("Scrutins"), ascii_col))
         test_scrutins(prefs, cands)
-    else:
-        print(colored("(!) ERROR 01: Choix invalide.", "red"))
-        main() 
+    
+    replay = input(colored("Voulez-vous refaire un test ? [O]/[N] : ", input_col, attrs=["bold"])).upper()
+    while replay not in ["O", "N"]:
+        print(colored("(!) ERROR 01: Choix invalide.", error_col, attrs=["bold", "italic", "underline"]))
+        replay = input(colored("Voulez-vous refaire un test ? [O]/[N] : ", input_col, attrs=["bold"])).upper()
+    
+    if replay == "O":
+        print()
+        main()
 
 main()
-
 
 #============= Error sheet =============#
 #
