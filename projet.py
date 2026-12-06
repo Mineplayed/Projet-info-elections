@@ -133,7 +133,7 @@ def affichePrefs(prefs, cands, v):
         else:
             candidats += cands[prefs[i]]
 
-    print(f"Prefs du votant {v} : {candidats}")
+    print(colored(f"Prefs du votant {v} : {candidats}", info_col))
 
 
 def main1_3():
@@ -380,7 +380,7 @@ def voteAlternatif(prefs, candidats, disp):
         voix = compterVoixSel(prefs, qualifs, candidats)
         i_per = perdant(voix)
         if disp:
-            print(f"{qualifs[i_per]} est éliminé avec {voix[i_per]} voix")
+            print(colored(f"{qualifs[i_per]} est éliminé avec {voix[i_per]} voix", looser_col, attrs=["italic"]))
         qualifs.pop(i_per)      #on elimine le perdant à chaque iteration
 
     print(colored(f"le gagnant est {qualifs[0]}", winner_col, attrs=["bold", "underline"]))
@@ -508,10 +508,10 @@ def sortVotesDictionnary(votes):
             if votes[candidat] == score and candidat != "blanc" and candidat != "nul": # On parcourt tous les candidats pour trouver ceux ayant le score actuel et on ignore les votes blancs et nuls
                 nb_egalites += 1 # On compte le nombre de candidats ayant le même score pour gérer les égalités
                 if count > 0:
-                    print(f"- {candidat} {score} ({score/sum(liste_voix_count)*100:.1f} %)\n")
+                    print(colored(f"- {candidat} {score} ({score/sum(liste_voix_count)*100:.1f} %)", info_col)) # On affiche les candidats à égalité avec le même score
                 else:
                     count += 1
-                    print(f"{rang} {candidat} {score} ({score/sum(liste_voix_count)*100:.1f} %)\n")
+                    print(colored(f"{rang} {candidat} {score} ({score/sum(liste_voix_count)*100:.1f} %)", info_col)) # On affiche le premier candidat à ce rang avec son rang, son nom, son score et le pourcentage de voix qu'il a obtenu
 
         # Avance le rang du nombre de candidats affichés à ce palier
         rang += nb_egalites
