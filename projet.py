@@ -58,7 +58,7 @@ def melanger(liste):
     """
     for i in range(len(liste)):
         ind = randint(0, len(liste) - 1)
-        liste[i], liste[ind] = liste[ind], liste[i]
+        liste[i], liste[ind] = liste[ind], liste[i]     #on echange les elements de la liste pour la melanger
 
     return liste
 
@@ -73,9 +73,9 @@ def GenererUnVotant(n):
     vote = []
 
     for i in range(n):
-        vote.append(i)
+        vote.append(i)      #on genere une liste avec les indices des candidats dans l'ordre croissant
 
-    melanger(vote)
+    melanger(vote)      #puis on la melange pour generer un vote aleatoire
     return vote
 
 def GenererListeVotant(nc, nv):
@@ -237,7 +237,7 @@ def compterVoixSel(prefs, qualifies, candidats):
         list: Liste du nombre de voix pour chaque candidat.
     """
     voix = [0] * len(candidats)
-    qualifs_ind = qualifsInd(qualifies, candidats)
+    qualifs_ind = qualifsInd(qualifies, candidats)      #on recupere les indices des qualifies car qualifies est une liste de nom, et on a besoin des indices pour récuperer les votes des candidats
 
     for i in range(len(prefs)):
         j = 0
@@ -347,7 +347,6 @@ def perdant(voix):
 
     return minis[0]
 
-#rajouter le nombre de voix pour le gagnant
 
 def voteAlternatif(prefs, candidats, disp):
     """Oragnise un vote selon la methode de vote alternatif
@@ -361,14 +360,14 @@ def voteAlternatif(prefs, candidats, disp):
     """
     qualifs = []
     for e in candidats:
-        qualifs.append(e)
+        qualifs.append(e)   #tout les candidats sont qualifies au debut
 
     while len(qualifs) > 1:
         voix = compterVoixSel(prefs, qualifs, candidats)
         i_per = perdant(voix)
         if disp:
             print(f"{qualifs[i_per]} est éliminé avec {voix[i_per]} voix")
-        qualifs.pop(i_per)
+        qualifs.pop(i_per)      #on elimine le perdant à chaque iteration
 
     print(f"le gagnant est {qualifs[0]}")
 
@@ -494,10 +493,10 @@ def sortVotesDictionnary(votes):
             if votes[candidat] == score and candidat != "blanc" and candidat != "nul": # On parcourt tous les candidats pour trouver ceux ayant le score actuel et on ignore les votes blancs et nuls
                 nb_egalites += 1 # On compte le nombre de candidats ayant le même score pour gérer les égalités
                 if count > 0:
-                    print(f"- | {candidat} | {score} voix ({score/sum(liste_voix_count)*100:.1f} %)") # On affiche les candidats à égalité avec un tiret pour indiquer qu'ils partagent le même rang
+                    print(f"- {candidat} {score} ({score/sum(liste_voix_count)*100:.1f} %)\n")
                 else:
                     count += 1
-                    print(f"{rang} | {candidat} | {score} voix ({score/sum(liste_voix_count)*100:.1f} %)") # On affiche le premier candidat à ce rang avec son rang, son nom, son score et le pourcentage de voix qu'il a obtenu
+                    print(f"{rang} {candidat} {score} ({score/sum(liste_voix_count)*100:.1f} %)\n")
 
         # Avance le rang du nombre de candidats affichés à ce palier
         rang += nb_egalites
@@ -702,7 +701,6 @@ def afficherHistogrammeVoix(prefs, candidats):
     plt.ylabel("Nombre de voix")
     plt.tight_layout()
     plt.show()
-
 
 def afficherEvolutionSondages(candidats, nb_votants=200, nb_sondages=5, nb_modifs=25):
     """Affiche l'évolution des pourcentages de voix pour chaque candidat au fil des sondages.
